@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifikasi — SipRuang Kampus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #0f172a; color: #f8fafc; padding: 28px 20px; }
+        .brand { font-size: 20px; font-weight: 700; color: #10b981; margin-bottom: 36px; }
+        .brand span { color: #ffffff; }
+        .menu a { display: block; color: #94a3b8; text-decoration: none; padding: 12px 16px; border-radius: 10px; margin-bottom: 8px; font-weight: 500; }
+        .menu a:hover, .menu a.active { background: #1e293b; color: #10b981; }
+        .main { flex: 1; padding: 36px 44px; }
+        .notif-card { background: white; padding: 20px 24px; border-radius: 12px; border: 1px solid #e2e8f0; border-left: 5px solid #059669; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .badge { background: #d1fae5; color: #065f46; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">SipRuang<span>Kampus</span></div>
+        <nav class="menu">
+            <a href="index.html">Dashboard Ruang</a>
+            <a href="booking.html">Ajukan Peminjaman</a>
+            <a href="notification.html" class="active">Riwayat & Notifikasi</a>
+            <a href="login.html">Masuk Akun</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <h1 style="font-size:24px; margin-bottom:6px;">Riwayat & Notifikasi Pengajuan</h1>
+        <p style="color:#64748b; font-size:14px; margin-bottom:24px;">Daftar status pengajuan peminjaman ruang yang telah Anda kirimkan.</p>
+        <div id="daftarNotif"></div>
+    </main>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('pengajuan') || '[]');
+        const container = document.getElementById('daftarNotif');
+
+        if (data.length === 0) {
+            container.innerHTML = `<div style="background:white; padding:28px; border-radius:12px; border:1px solid #e2e8f0; color:#64748b;">Belum ada riwayat peminjaman. Silakan buat pengajuan di menu <b>Ajukan Peminjaman</b>.</div>`;
+        } else {
+            container.innerHTML = data.reverse().map(d => `
+                <div class="notif-card">
+                    <div>
+                        <h4 style="font-size:16px; margin-bottom:4px;">Ruangan ${d.ruang}</h4>
+                        <p style="font-size:13px; color:#475569;">Tanggal: <b>${d.tanggal}</b> • Pukul: <b>${d.waktu}</b></p>
+                        <p style="font-size:13px; color:#64748b; margin-top:4px;">Keperluan: ${d.keperluan || '-'}</p>
+                    </div>
+                    <span class="badge">${d.status}</span>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

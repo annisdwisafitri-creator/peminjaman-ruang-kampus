@@ -3,38 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peminjaman Ruang Kampus</title>
+    <title>SipRuang Kampus — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; margin: 0; }
-        header { background: #1e293b; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
-        nav a { color: #e2e8f0; text-decoration: none; margin-left: 20px; font-weight: 500; }
-        .container { max-width: 900px; margin: 32px auto; background: white; padding: 28px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-        th, td { border: 1px solid #cbd5e1; padding: 12px; text-align: left; }
-        th { background: #f1f5f9; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #0f172a; color: #f8fafc; padding: 28px 20px; display: flex; flex-direction: column; }
+        .brand { font-size: 20px; font-weight: 700; color: #10b981; margin-bottom: 36px; letter-spacing: -0.5px; }
+        .brand span { color: #ffffff; }
+        .menu a { display: block; color: #94a3b8; text-decoration: none; padding: 12px 16px; border-radius: 10px; margin-bottom: 8px; font-weight: 500; transition: 0.2s; }
+        .menu a:hover, .menu a.active { background: #1e293b; color: #10b981; }
+        .main { flex: 1; padding: 36px 44px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+        .header-top h1 { font-size: 24px; font-weight: 700; }
+        .btn-primary { background: #059669; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .btn-primary:hover { background: #047857; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+        .stat-card { background: white; padding: 20px 24px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+        .stat-card p { font-size: 13px; color: #64748b; margin-bottom: 6px; }
+        .stat-card h2 { font-size: 28px; color: #0f172a; }
+        .card-table { background: white; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+        .card-header { padding: 18px 24px; border-bottom: 1px solid #e2e8f0; font-weight: 600; font-size: 16px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 14px 24px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        th { background: #f8fafc; color: #475569; font-weight: 600; }
+        .pill-ok { background: #d1fae5; color: #065f46; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+        .pill-busy { background: #fef3c7; color: #92400e; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
     </style>
 </head>
 <body>
-    <header>
-        <h2>Peminjaman Ruang Kampus</h2>
-        <nav>
-            <a href="index.html">Daftar Ruang</a>
-            <a href="booking.html">Form Peminjaman</a>
-            <a href="notification.html">Notifikasi</a>
-            <a href="login.html">Login</a>
+    <aside class="sidebar">
+        <div class="brand">SipRuang<span>Kampus</span></div>
+        <nav class="menu">
+            <a href="index.html" class="active">Dashboard Ruang</a>
+            <a href="booking.html">Ajukan Peminjaman</a>
+            <a href="notification.html">Riwayat & Notifikasi</a>
+            <a href="login.html" id="navAuth">Masuk Akun</a>
         </nav>
-    </header>
-    <div class="container">
-        <h3>Daftar Ruangan Kampus</h3>
-        <table>
-            <thead>
-                <tr><th>Kode</th><th>Nama Ruangan</th><th>Kapasitas</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>R.4.4-6</td><td>Lab Rekayasa Perangkat Lunak</td><td>40 Orang</td><td>Tersedia</td></tr>
-                <tr><td>R.3.2-1</td><td>Ruang Seminar Utama</td><td>100 Orang</td><td>Terjadwal (09:00 - 11:00)</td></tr>
-            </tbody>
-        </table>
-    </div>
+    </aside>
+
+    <main class="main">
+        <div class="header-top">
+            <div>
+                <h1>Ketersediaan Ruangan Kampus</h1>
+                <p style="color:#64748b; font-size:14px; margin-top:4px;">Pantau jadwal dan ajukan peminjaman fasilitas akademik secara real-time.</p>
+            </div>
+            <a href="booking.html" class="btn-primary">+ Buat Pengajuan Baru</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Ruangan Aktif</p>
+                <h2>3 Ruang</h2>
+            </div>
+            <div class="stat-card">
+                <p>Tersedia Hari Ini</p>
+                <h2 style="color:#059669;">2 Ruang</h2>
+            </div>
+            <div class="stat-card">
+                <p>Pengajuan Anda</p>
+                <h2 id="totalBooking">0 Pengajuan</h2>
+            </div>
+        </div>
+
+        <div class="card-table">
+            <div class="card-header">Daftar Fasilitas & Ruangan</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama Ruangan</th>
+                        <th>Kapasitas</th>
+                        <th>Fasilitas</th>
+                        <th>Status Jadwal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>R.4.4-6</strong></td>
+                        <td>Lab Rekayasa Perangkat Lunak</td>
+                        <td>40 Mahasiswa</td>
+                        <td>PC Workstation, Proyektor, AC</td>
+                        <td><span class="pill-ok">Tersedia</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>R.3.2-1</strong></td>
+                        <td>Ruang Seminar Utama</td>
+                        <td>100 Mahasiswa</td>
+                        <td>Sound System, Videotron, Podium</td>
+                        <td><span class="pill-busy">Dipakai (09:00 - 11:00)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>R.2.1-4</strong></td>
+                        <td>Ruang Rapat Ormawa & Dosen</td>
+                        <td>25 Orang</td>
+                        <td>Smart TV, Papan Tulis Kaca</td>
+                        <td><span class="pill-ok">Tersedia</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('pengajuan') || '[]');
+        document.getElementById('totalBooking').textContent = `${data.length} Pengajuan`;
+
+        const user = localStorage.getItem('userLogin');
+        if (user) {
+            const navAuth = document.getElementById('navAuth');
+            navAuth.textContent = `Keluar (${user})`;
+            navAuth.onclick = (e) => {
+                e.preventDefault();
+                localStorage.removeItem('userLogin');
+                location.reload();
+            };
+        }
+    </script>
 </body>
 </html>
